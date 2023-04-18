@@ -1,3 +1,5 @@
+## Prerequisites
+
 Imagine you are writing a marketplace like Amazon. And you want to have some filters that help users to narrow there search result.
 Something like following:
 
@@ -78,6 +80,6 @@ Using this approach we managed to turn on a sorting index feature which improved
 
 ## Show me the code
 
-As we use Python and Kotlin as our backend languages we implemented libraries for both:
+As we use Python and Kotlin as our backend languages we have implemented libraries for both:
 - Python: https://github.com/anti-social/elasticmagic-qf-attrs
 - a [Kotlin test case](https://github.com/anti-social/elasticmagic-kt/blob/master/integ-tests/src/commonTest/kotlin/dev/evo/elasticmagic/qf/AttrFacetFilterTests.kt#L289) at the moment but real example is on the way
