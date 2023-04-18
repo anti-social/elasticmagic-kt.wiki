@@ -27,7 +27,7 @@ Our first solution emerged when we were using Solr. In those ancient times Lucen
 So we decided to map attributes from a category to limited number of fields. For instance, if we have 2 categories one of which has 5 attributes and the other has 7, then we only need 7 fields. Of course you need some logic how to map attributes onto fields.
 
 You can utilize a [dynamic templates](https://www.elastic.co/guide/en/elasticsearch/reference/current/dynamic-templates.html) feature to automatically
-created necessary fields. Thus your fields might look like: `attr_0`, `attr_1`, `attr_2` and so on.
+create necessary fields. Thus your fields might look like: `attr_0`, `attr_1`, `attr_2` and so on.
 
 There is one drawback with this approach. You cannot calculate cross-category facet filters because of any field contains data from different categories.
 
