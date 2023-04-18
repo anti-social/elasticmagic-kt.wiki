@@ -59,7 +59,7 @@ First of all solution with nested fields has bunch of drawbacks:
 - nested fields significantly increase number of documents (as every pair of an attribute and a value is indexed as a separate document)
   and an index size
 - they heavily impact search performance (your index becomes a sparse one)
-- you cannot use some features, for example a [sorting index](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html) is one of them
+- you cannot use some nice features, for example a [sorting index](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html) is one of them
 
 But what if we can merge an attribute and a value into a single value. If attributes and their values are 32-bit values we definitely can pack them into
 a single 64-bit value. That's a solution! Just shift left an attribute id and use bitwise `OR` merge it with a value id. It's so simple:
