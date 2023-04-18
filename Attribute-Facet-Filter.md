@@ -14,7 +14,7 @@ Then total number of attributes will be dozens of thousands.
 
 To be honest faceted search is not so simple as it looks at first. Things become more complex when user chose a value from a filter.
 So you should filter your query according to the selected value but then your aggregations is also filtered and thus the
-selected filter contains only the selected value. Elasticsearch has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter.
+selected filter contains only single value. Elasticsearch has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter.
 
 **TODO**: Provide an example of Elasticsearch query
 
