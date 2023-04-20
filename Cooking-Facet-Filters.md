@@ -121,7 +121,7 @@ post_filter:
 
 We had been living with this scheme for several years but then we discovered a better way.
 
-## Home-made nested fields
+## Homemade nested fields
 
 First of all I should mention that nested fields has bunch of drawbacks:
 - nested fields significantly increase number of documents (as every pair of an attribute and its value is indexed as a separate document)
