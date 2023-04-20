@@ -51,7 +51,7 @@ There is one drawback with this approach. You cannot calculate cross-category fa
 ## Nested documents
 
 [Nested documents](https://www.elastic.co/guide/en/elasticsearch/reference/current/nested.html) was really a great feature when it had appeared.
-With nested documents you simply can have 2 fields for all the attributes:
+With nested documents you simply can have 2 fields to store all the attributes:
 
 ```yaml
 attrs:
