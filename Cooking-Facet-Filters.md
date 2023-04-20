@@ -137,6 +137,19 @@ a single 64-bit value. That's a solution! Just store an attribute id into higher
 (((long) attrId) << 32) | (long) valueId
 ```
 
+Then just add one aggregation:
+
+```yaml
+aggs:
+  attrs:
+    terms:
+      field: attrs
+      # Don't forget to set big enough size for the aggregation
+      size: 10000
+```
+
+Now you only need to unpack each value into attribute id and value id and group values by attribute.
+
 It is not so simple to calculate aggregations for selected attributes so I don't provide a full example.
 Will just point out that you should utilize either a
 [scripted metric](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-scripted-metric-aggregation.html)
