@@ -1,6 +1,6 @@
 ## Prerequisites
 
-Imagine you are writing a marketplace like Amazon. And you want to have some filters that help users to narrow down there search result.
+Imagine you are writing a marketplace like Amazon. And you want to have some filters that help users to narrow down their search result.
 Something like following:
 
 ![image](https://user-images.githubusercontent.com/305899/232854705-3018b10c-54c3-425e-8d69-38fe5a1844b6.png)
