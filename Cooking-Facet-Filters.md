@@ -3,18 +3,14 @@
 Imagine you are writing a marketplace like Amazon. And you want to have some filters that help users to narrow down their search results.
 Something like following:
 
-![image](https://user-images.githubusercontent.com/305899/232854705-3018b10c-54c3-425e-8d69-38fe5a1844b6.png)
+![image](https://user-images.githubusercontent.com/305899/233420413-c9b65c16-8d41-4ce7-81fb-89376b3d5e38.png)
 
 ![image](https://user-images.githubusercontent.com/305899/232853721-88861138-6ef2-4ad7-999f-067eca0884ec.png)
 
 Filters you see above are called _facet_ filters.
  
-Using Elasticsearch aggregations it is not a complex task. But what if there are thousands of categories and each has dozens of attributes.
-Then total number of attributes will be dozens of thousands.
-
-To be honest faceted search is not so simple as it looks at first. Things become more complex when user choose a value from a filter.
-So you should filter your query according to the selected value but then your aggregations is also filtered and thus the
-selected filter contains only single value. Elasticsearch has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml` as it is easier to write by humans and it supports comments by the way):
+Using Elasticsearch aggregations it is not a complex task. To be honest faceted search is not so simple as it looks at first.
+Things become more complex when user choose a value from a filter. So you should filter your query according to the selected value but then your aggregations is also filtered and thus the selected filter contains only single value. Elasticsearch has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml` as it is easier to write by humans and it supports comments by the way):
 
 ```yaml
 aggs:
@@ -35,6 +31,9 @@ post_filter:
   term:
     presence: available
 ```
+
+But what if there are thousands of categories and each has dozens of attributes.
+Then total number of attributes will be dozens of thousands.
 
 Here I'll describe how we had cooked attribute filters earlier and how we finally managed to optimize them.
 
