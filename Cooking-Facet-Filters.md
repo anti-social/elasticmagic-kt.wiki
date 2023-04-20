@@ -9,7 +9,7 @@ Something like following:
 
 Filters you see above are called _facet_ filters.
  
-Using Elasticsearch aggregations it is not a complex task. However faceted search is not so simple as it looks at first. Firstly you should just make an aggregation for every facet filter. But things get more interesting when user choose a value from a filter. So you should filter your query according to the selected value but then your aggregations is also filtered and thus the selected filter will contain only a single value. To solve the problem `Elasticsearch` has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml` as it is easier to write by humans and it supports comments by the way):
+Using Elasticsearch aggregations it is not a complex task. However, faceted search is not so simple as it looks at first. Firstly you should just make an aggregation for every facet filter. But things get more interesting when user choose a value from a filter. So you should filter your query according to the selected value but then your aggregations is also filtered, and thus the selected filter will contain only a single value. To solve the problem `Elasticsearch` has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml` as it is easier to write by humans and it supports comments by the way):
 
 ```yaml
 aggs:
@@ -40,7 +40,7 @@ Here I'll describe how we had cooked attribute filters earlier and how we finall
 
 Our first solution emerged when we were using `Solr`. In those ancient times `Lucene` had not yet had a feature called _index-time joins_. Which is well known as _nested documents_ in Elasticsearch.
 
-So we decided to map attributes from a category to limited number of fields. For instance, if we have 2 categories one of which has 5 attributes and the other has 7, then we only need 7 fields. Of course you need some logic how to map attributes onto fields.
+So we decided to map attributes from a category to limited number of fields. For instance, if we have 2 categories one of which has 5 attributes and the other has 7 ones, then we only need 7 fields. Of course you need some logic how to map attributes onto fields.
 
 You can utilize a [dynamic templates](https://www.elastic.co/guide/en/elasticsearch/reference/current/dynamic-templates.html) feature to automatically
 create necessary fields. Thus your fields might look like: `attr_0`, `attr_1`, `attr_2` and so on.
@@ -129,7 +129,7 @@ First of all I should mention that nested fields has bunch of drawbacks:
 - they heavily impact search performance (your index becomes a sparse one)
 - you cannot use some nice features, for example a [sorting index](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html) is one of them
 
-But what if we can merge an attribute and its value into a single value. If attributes and their values are 32-bit values we definitely can pack them into
+But what if we can merge an attribute and its value into a single value. If attributes and their values are 32-bit values, we definitely can pack them into
 a single 64-bit value. That's a solution! Just store an attribute id into higher bits and a value id into lower bits. It's really easy:
 
 ```java
@@ -149,11 +149,7 @@ aggs:
 
 Now you only need to unpack each value into attribute id and value id and group values by attribute.
 
-It is not so simple to calculate aggregations for selected attributes so I don't provide a full example.
-Will just point out that you should utilize either a
-[scripted metric](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-scripted-metric-aggregation.html)
-aggregation or a [runtime fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/runtime-mapping-fields.html) feature
-if you use `Elasticsearch` from version `7.11`.
+It is not so simple to calculate aggregations for selected attributes so I don't provide a full example. Will just point out that you should utilize either a [scripted metric](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-scripted-metric-aggregation.html) aggregation or a [runtime fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/runtime-mapping-fields.html) feature if you use `Elasticsearch` from version `7.11`.
 
 We can also pack a float values to use them in range filters:
 ```java
@@ -161,7 +157,7 @@ We can also pack a float values to use them in range filters:
 ```
 
 Building range filters is more difficult but we can use the fact that normalized float values are ordered the same way as their integer representations!
-Of cause we should take into account some facts that there are positive and negative zero floats which are equal. And also negative floats in our case are ordered vice versa. Here you can learn more about floating point numbers: https://floating-point-gui.de/errors/comparison/
+Of cause we should take into account some facts that there are positive and negative zero floats which are equal. And also negative floats in our case are ordered vice versa. Here you can learn more about floating point numbers: https://floating-point-gui.de/errors/comparison/ .
 
 Using this approach we managed to turn on a _sorting index_ feature to group items by categories. It improved our performance by 20-30%.
 
