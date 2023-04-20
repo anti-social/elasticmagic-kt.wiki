@@ -159,6 +159,20 @@ We can also pack a float values to use them in range filters:
 Building range filters is more difficult but we can use the fact that normalized float values are ordered the same way as their integer representations!
 Of cause we should take into account some facts that there are positive and negative zero floats which are equal. And also negative floats in our case are ordered vice versa. Here you can learn more about floating point numbers: https://floating-point-gui.de/errors/comparison/ .
 
+Using this technique you may filter a search query. In the following example we want to filter items which have attribute id `1` with values from `-1.0` to `1.0` (in `yaml` you can even write hexadecimal numbers and use underscore to improve readability):
+
+```yaml
+bool:
+  should:
+  - range:
+      # from +0.0 to 1.0
+      # 1.0 is 0x3f800000 if treat it as an integer
+      range_attrs: {gte: 0x00000001_00000000, lte: 0x00000001_3f800000}
+      # from -1.0 to -0.0
+      # -0.0 is 0x80000000 and -1.0 is 0xbf800000
+      range_attrs: {gte: 0x00000001_80000000, lte: 0x00000001_bf800000}
+```
+
 Using this approach we managed to turn on a _sorting index_ feature to group items by categories. It improved our performance by 20-30%.
 
 ## Show me the code
