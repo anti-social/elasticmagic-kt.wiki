@@ -124,7 +124,7 @@ We had been living with this scheme for several years but then we discovered a b
 
 ## Home-made nested fields
 
-First of all solution with nested fields has bunch of drawbacks:
+First of all I should mention that nested fields has bunch of drawbacks:
 - nested fields significantly increase number of documents (as every pair of an attribute and its value is indexed as a separate document)
   and an index size
 - they heavily impact search performance (your index becomes a sparse one)
