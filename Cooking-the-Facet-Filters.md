@@ -135,7 +135,7 @@ a single 64-bit value. That's a solution! Just store an attribute id into higher
 (((long) attrId) << 32) | (long) valueId
 ```
 
-Then just add one aggregation:
+Then just add an aggregation for all the attribute values:
 
 ```yaml
 aggs:
