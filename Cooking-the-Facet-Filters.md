@@ -9,7 +9,7 @@ Something like following:
 
 Filters you see above are called _facet_ filters.
  
-Using Elasticsearch aggregations it is not a complex task. However, faceted search is not so simple as it looks at first. Firstly you should just make an aggregation for every facet filter. But things get more interesting when user choose a value from a filter. So you should filter your query according to the selected value but then your aggregations is also filtered, and thus the selected filter will contain only a single value. To solve the problem `Elasticsearch` has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml` as it is easier to write by humans and it supports comments by the way):
+Using `Elasticsearch` aggregations, it is not a complex task. However, faceted search is not so simple as it looks at first. Firstly you should just make an aggregation for every facet filter. But things get more interesting when a user choose a value from a filter. So you should filter your query according to the selected value, but then your aggregations are also filtered, and thus the selected filter will contain only a single value. To solve the problem, `Elasticsearch` has a special filtering stage called [post_filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/filter-search-results.html#post-filter). But then you should wrap all your facet aggregations into a [filter aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-filter-aggregation.html). Except for the selected filter. You can see an example (here and below I will use `yaml`, as it is easier to write by humans and it supports comments by the way):
 
 ```yaml
 aggs:
@@ -38,14 +38,13 @@ Here I'll describe how we had cooked attribute filters earlier and how we finall
 
 ## Compress your attributes
 
-Our first solution emerged when we were using `Solr`. In those ancient times `Lucene` had not yet had a feature called _index-time joins_. Which is well known as _nested documents_ in Elasticsearch.
+Our first solution emerged when we were using `Solr`. In those ancient times `Lucene` had not yet had a feature called _index-time joins_, which is well known as _nested documents_ in `Elasticsearch`.
 
-So we decided to map attributes from a category to limited number of fields. For instance, if we have 2 categories one of which has 5 attributes and the other has 7 ones, then we only need 7 fields. Of course you need some logic how to map attributes onto fields.
+So we decided to map attributes from a category to limited number of fields. For instance, if we have 2 categories, one of which has 5 attributes and the other has 7 ones, then we only need 7 fields. Of course you need some logic how to map attributes onto fields.
 
-You can utilize a [dynamic templates](https://www.elastic.co/guide/en/elasticsearch/reference/current/dynamic-templates.html) feature to automatically
-create necessary fields. Thus your fields might look like: `attr_0`, `attr_1`, `attr_2` and so on.
+You can utilize a [dynamic templates](https://www.elastic.co/guide/en/elasticsearch/reference/current/dynamic-templates.html) feature to automatically create necessary fields. Thus, your fields might look like: `attr_0`, `attr_1`, `attr_2` and so on.
 
-There is one drawback with this approach. You cannot calculate cross-category facet filters because of any field contains data from different categories.
+There is one drawback with this approach. You cannot calculate cross-category facet filters, because any field contains data from different categories.
 
 ## Nested documents
 
