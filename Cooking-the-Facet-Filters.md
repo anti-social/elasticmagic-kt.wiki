@@ -146,7 +146,7 @@ aggs:
       size: 10000
 ```
 
-Now you only need to unpack each value into attribute id and value id and group values by attribute.
+Now you only need to unpack each value into an attribute id and a value id and group values by an attribute.
 
 It is not so simple to calculate aggregations for selected attributes so I don't provide a full example. Will just point out that you should utilize either a [scripted metric](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-scripted-metric-aggregation.html) aggregation or a [runtime fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/runtime-mapping-fields.html) feature if you use `Elasticsearch` from version `7.11`.
 
