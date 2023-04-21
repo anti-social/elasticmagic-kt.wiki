@@ -173,7 +173,7 @@ bool:
       range_attrs: {gte: 0x00000001_80000000, lte: 0x00000001_bf800000}
 ```
 
-Using this approach we managed to turn on a _sorting index_ feature to group items by categories. It improved our performance by 20-30%.
+Using this approach we managed to turn on a _sorting index_ feature to group items by categories. It has improved our performance by 20-30%.
 
 ## Show me the code
 
