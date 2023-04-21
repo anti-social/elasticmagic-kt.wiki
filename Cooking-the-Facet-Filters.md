@@ -167,6 +167,7 @@ bool:
       # from +0.0 to 1.0
       # 1.0 is 0x3f800000 if treat it as an integer
       range_attrs: {gte: 0x00000001_00000000, lte: 0x00000001_3f800000}
+  - range:
       # from -1.0 to -0.0
       # -0.0 is 0x80000000 and -1.0 is 0xbf800000
       range_attrs: {gte: 0x00000001_80000000, lte: 0x00000001_bf800000}
