@@ -126,7 +126,9 @@ First of all I should mention that nested fields has bunch of drawbacks:
 - nested fields significantly increase number of documents (as every pair of an attribute and its value is indexed as a separate document)
   and an index size
 - they heavily impact search performance (your index becomes a sparse one)
-- you cannot use some nice features, for example a [sorting index](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html) is one of them
+- you cannot use some nice features, for example a [sorted index](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html) is one of them
+
+Sorted index especially useful when you have a lot of queries with a common filter (for instance by category or company). Then you can sort the index by pairs of `category_id` + `id` or `company_id` + `id`. So when there is a corresponding filter in a query, all the documents are placed next to each other in.
 
 But what if we can merge an attribute and its value into a single value. If attributes and their values are 32-bit values, we definitely can pack them into
 a single 64-bit value. That's a solution! Just store an attribute id into higher bits and a value id into lower bits. It's really easy:
